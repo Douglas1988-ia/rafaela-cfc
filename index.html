@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ff4fa8">
+<title>Rafaela • Rumo ao CRC</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rafaela CFC">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="ceu" aria-hidden="true"></div>
+
+<!-- ============ ABERTURA ============ -->
+<section id="tela-abertura" class="tela ativa">
+  <div class="abertura-box">
+    <div class="logo-grande" id="logo-abertura"></div>
+    <p class="sub">✨ Rumo ao CRC ✨<br><span>Exame de Suficiência • CFC</span></p>
+    <button class="btn-rosa grande" id="btn-comecar">Vamos estudar, diva! 💖</button>
+    <p class="mini">🦄 🌸 ⭐ 🌷 🦄</p>
+  </div>
+</section>
+
+<!-- ============ INÍCIO ============ -->
+<section id="tela-inicio" class="tela">
+  <header class="topo"><div class="logo-peq" id="logo-topo"></div></header>
+  <div class="conteudo">
+    <h2 class="ola">Oi, Rafaela! 💕</h2>
+    <div class="cards-stats" id="stats-inicio"></div>
+    <div class="menu">
+      <button class="item-menu" data-acao="simulado"><span>🦄</span><b>Simulado completo</b><small>50 questões, como na prova</small></button>
+      <button class="item-menu" data-acao="rapido"><span>⭐</span><b>Quiz rápido</b><small>10 questões sorteadas</small></button>
+      <button class="item-menu" data-acao="materias"><span>🌸</span><b>Estudar por matéria</b><small>escolha a disciplina</small></button>
+      <button class="item-menu" data-acao="resumos"><span>📖</span><b>Resumos e macetes</b><small>os 6 blocos do seu guia</small></button>
+      <button class="item-menu" data-acao="erros"><span>💔</span><b>Revisar meus erros</b><small id="qtd-erros">questões que errei</small></button>
+      <button class="item-menu" data-acao="desempenho"><span>👑</span><b>Meu desempenho</b><small>como estou indo</small></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MATÉRIAS ============ -->
+<section id="tela-materias" class="tela">
+  <header class="barra"><button class="voltar" data-voltar>‹</button><h3>Escolha a matéria 🌸</h3></header>
+  <div class="conteudo" id="lista-materias"></div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="tela-quiz" class="tela">
+  <header class="barra"><button class="voltar" id="sair-quiz">‹</button><h3 id="quiz-titulo">Quiz</h3><span id="quiz-tempo"></span></header>
+  <div class="conteudo">
+    <div class="progresso"><div id="barra-prog"></div></div>
+    <p class="contador" id="quiz-contador"></p>
+    <div class="cartao-q">
+      <p class="tag" id="quiz-tag"></p>
+      <p class="enunciado" id="quiz-enunciado"></p>
+      <div id="quiz-opcoes"></div>
+    </div>
+    <div id="quiz-feedback" class="feedback escondido"></div>
+    <button class="btn-rosa escondido" id="btn-proxima">Próxima ✨</button>
+  </div>
+</section>
+
+<!-- ============ RESULTADO ============ -->
+<section id="tela-resultado" class="tela">
+  <div class="conteudo centro">
+    <div class="coroa" id="res-emoji">👑</div>
+    <h2 id="res-frase"></h2>
+    <div class="nota-circulo" id="res-nota"></div>
+    <p id="res-detalhe"></p>
+    <div id="res-materias"></div>
+    <button class="btn-rosa" id="btn-res-erros">Revisar o que errei 💔</button>
+    <button class="btn-branco" id="btn-res-inicio">Voltar ao início 🏠</button>
+  </div>
+</section>
+
+<!-- ============ RESUMOS ============ -->
+<section id="tela-resumos" class="tela">
+  <header class="barra"><button class="voltar" data-voltar>‹</button><h3>Resumos e macetes 📖</h3></header>
+  <div class="conteudo" id="lista-resumos"></div>
+</section>
+
+<!-- ============ DESEMPENHO ============ -->
+<section id="tela-desempenho" class="tela">
+  <header class="barra"><button class="voltar" data-voltar>‹</button><h3>Meu desempenho 👑</h3></header>
+  <div class="conteudo" id="conteudo-desempenho"></div>
+</section>
+
+<div id="toast"></div>
+
+<script src="logo.js"></script>
+<script src="questoes.js"></script>
+<script src="extra_calculos.js"></script>
+<script src="extra_etica.js"></script>
+<script src="extra_auditoria.js"></script>
+<script src="extra_pericia.js"></script>
+<script src="extra_publica.js"></script>
+<script src="extra_direito.js"></script>
+<script src="extra_portugues.js"></script>
+<script src="extra_diversas.js"></script>
+<script src="resumos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
