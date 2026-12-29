@@ -123,6 +123,7 @@ function iniciarQuiz(lista, titulo, tipo) {
   } else $("#quiz-tempo").textContent = "";
   mostrar("tela-quiz");
   mostrarQuestao();
+  Sons.tocar("inicio");
 }
 
 function mostrarQuestao() {
@@ -150,6 +151,7 @@ function responder(btn, ev) {
   const pm = quiz.porMat[q.m] || (quiz.porMat[q.m] = { a: 0, t: 0 });
   pm.t++; quiz.feitas++;
   const fb = $("#quiz-feedback");
+  Sons.tocar(acertou ? "acerto" : "erro");
   if (acertou) {
     quiz.acertos++; pm.a++; r.a++;
     dados.erros = dados.erros.filter(id => id !== q.id);
@@ -202,6 +204,7 @@ function finalizar() {
   $("#btn-res-erros").classList.toggle("escondido", !quiz.errosSessao.length);
   pilha = ["tela-inicio"];
   mostrar("tela-resultado", false);
+  Sons.tocar(boa ? "vitoria" : "drama");
   if (boa) setTimeout(() => { confete(innerWidth / 2, innerHeight / 3); confete(innerWidth / 3, innerHeight / 2); confete(innerWidth * 2 / 3, innerHeight / 2); }, 300);
 }
 
@@ -249,6 +252,7 @@ function desempenho() {
 document.addEventListener("click", ev => {
   const op = ev.target.closest(".opcao");
   if (op && !op.disabled) { responder(op, ev); return; }
+  if (ev.target.closest(".btn-som")) { toast(Sons.alternar() ? "Sons ligados, diva! 🔊" : "Sons desligados 🤫"); return; }
   if (ev.target.closest("[data-voltar]")) { voltar(); return; }
   const mat = ev.target.closest(".materia");
   if (mat) { iniciarQuiz(embaralhar(porMateria(mat.dataset.mat)), mat.dataset.mat, "materia"); return; }
@@ -287,6 +291,7 @@ function voltarAndroid() {
 $("#logo-abertura").innerHTML = logoSVG("a", true);
 $("#logo-topo").innerHTML = logoSVG("t", false);
 montarCeu();
+Sons.iniciar();
 if ("serviceWorker" in navigator && location.protocol.startsWith("http") && !/RafaelaCFCApp/.test(navigator.userAgent)) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
